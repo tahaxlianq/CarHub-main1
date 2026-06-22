@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # The Next.js Web Application
+  webapp:
+    build: .
+    container_name: carhub_nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      # Connects to the 'mongo' service created below
+      - MONGODB_URI=mongodb://mongo:27017/carhub_db
+    depends_on:
+      - mongo
+
+  # The MongoDB Database
+  mongo:
+    image: mongo:latest
+    container_name: carhub_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      # Persists your database data even when containers stop
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
