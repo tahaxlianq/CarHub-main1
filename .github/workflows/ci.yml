@@ -22,6 +22,20 @@ jobs:
         echo "Waiting for the Next.js server to initialize..."
         sleep 15 
 
+    - name: Run Next.js Linting & Code Checks
+      # This runs the standard Next.js linter inside the container to catch code errors
+      run: |
+        echo "Running code linter..."
+        docker exec carhub_nextjs npm run lint
+
+    - name: Run Unit Tests
+      # This runs your test suite (like Jest or Vitest) inside the container
+      run: |
+        echo "Executing test suite..."
+        docker exec carhub_nextjs npm test
+      # NOTE: If you haven't installed a testing framework yet, uncomment the line below so it doesn't fail your pipeline!
+      # continue-on-error: true 
+
     - name: Test MongoDB Connection Route
       # This hits our test URL. If it fails, the whole GitHub Action fails!
       run: |
