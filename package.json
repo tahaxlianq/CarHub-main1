@@ -2,11 +2,12 @@
   "name": "car-showcase",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
+ "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "echo \"No tests written yet!\" && exit 0"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.17",
